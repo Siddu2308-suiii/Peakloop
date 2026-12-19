@@ -32,10 +32,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 0.78,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.6,
+      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
@@ -49,6 +49,17 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
+    // Handle direct hash arrivals cleanly (e.g. from /system -> /#about)
+    if (window.location.hash) {
+      const targetEl = document.querySelector(window.location.hash);
+      if (targetEl instanceof HTMLElement) {
+        requestAnimationFrame(() => {
+          lenis.scrollTo(targetEl, { offset: -72, immediate: true });
+          ScrollTrigger.refresh();
+        });
+      }
+    }
+
     return () => {
       gsap.ticker.remove(updateLenis);
       lenis.destroy();
@@ -58,10 +69,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   const scrollTo = (target: string | number | HTMLElement) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -20 });
+      lenisRef.current.scrollTo(target, { offset: -72, duration: 0.55 });
     } else if (typeof target === "string") {
       const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: "auto" });
+      el?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -71,4 +82,3 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     </SmoothScrollContext.Provider>
   );
 }
-

@@ -9,6 +9,13 @@ import { APPROACH_STAGES } from "@/data/peakloop";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CURVE_POINTS = [
+  { cx: 150, cy: 28 },
+  { cx: 450, cy: 76 },
+  { cx: 750, cy: 28 },
+  { cx: 1050, cy: 76 },
+];
+
 export function ApproachSection() {
   const [activeStage, setActiveStage] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -23,32 +30,21 @@ export function ApproachSection() {
       const path = pathRef.current;
       if (path && !reduced) {
         const len = path.getTotalLength();
-        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.set(path, {
+          strokeDasharray: len,
+          strokeDashoffset: len * 0.45,
+        });
         gsap.to(path, {
           strokeDashoffset: 0,
           ease: "none",
           scrollTrigger: {
             trigger: ".protocol-journey-wrap",
-            start: "top 80%",
-            end: "bottom 55%",
+            start: "top 85%",
+            end: "bottom 60%",
             scrub: true,
           },
         });
       }
-
-      if (reduced) return;
-
-      gsap.from(".protocol-stage-band", {
-        y: 30,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.14,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".protocol-journey-wrap",
-          start: "top 78%",
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -58,16 +54,16 @@ export function ApproachSection() {
     <section
       id="approach"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/10 bg-[#101012] py-22 text-zinc-100 md:py-32"
+      className="scroll-mt-20 relative overflow-hidden border-t border-white/10 bg-[#101012] py-16 text-zinc-100 md:py-22"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         {/* Editorial Split Header */}
-        <div className="mb-16 grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-12 grid gap-6 border-b border-white/10 pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="mb-3 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-              04 // THE PROTOCOL &amp; APPROACH
+            <span className="mb-2.5 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
+              04 // The Protocol &amp; Approach
             </span>
-            <h2 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-zinc-100 md:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-zinc-100 md:text-4xl lg:text-[2.6rem]">
               Strategy <span className="text-zinc-500">→</span> Creation{" "}
               <span className="text-zinc-500">→</span> Distribution{" "}
               <span className="text-zinc-500">→</span> Optimization
@@ -75,119 +71,139 @@ export function ApproachSection() {
           </div>
 
           <div className="lg:col-span-5 lg:pl-8">
-            <p className="text-sm leading-[1.7] text-zinc-400 md:text-[15px]">
-              Not a collection of isolated deliverables—a single connected
-              trajectory where every published asset feeds real retention
-              intelligence back into the next creative cycle.
+            <p className="text-sm leading-[1.7] text-zinc-300 md:text-[15px]">
+              One continuous four-stage growth loop where each published video
+              feeds real retention data back into the next creative cycle.
             </p>
           </div>
         </div>
 
-        {/* Connected Editorial Journey (No Boxes / No Cards) */}
+        {/* Connected Curved Journey — every dot explicitly labeled & aligned */}
         <div className="protocol-journey-wrap relative">
-          {/* Desktop Continuous Connecting SVG Wave */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none mb-2 hidden lg:block"
-          >
+          {/* Desktop Curved Trajectory SVG aligned directly over the 4 columns */}
+          <div aria-hidden="true" className="hidden lg:block">
             <svg
-              viewBox="0 0 1200 110"
+              viewBox="0 0 1200 104"
               className="h-24 w-full overflow-visible"
               fill="none"
             >
               {/* Faint guide track */}
               <path
-                d="M 40 30 C 190 30, 220 82, 370 82 C 520 82, 550 30, 700 30 C 850 30, 880 82, 1030 82 L 1160 82"
-                stroke="rgba(255,255,255,0.08)"
+                d="M 40 28 L 150 28 C 280 28, 320 76, 450 76 C 580 76, 620 28, 750 28 C 880 28, 920 76, 1050 76 L 1160 76"
+                stroke="rgba(255,255,255,0.12)"
                 strokeWidth="1.5"
               />
               {/* Scroll-drawn progressive thread */}
               <path
                 ref={pathRef}
-                d="M 40 30 C 190 30, 220 82, 370 82 C 520 82, 550 30, 700 30 C 850 30, 880 82, 1030 82 L 1160 82"
-                stroke="rgba(244,244,245,0.65)"
+                d="M 40 28 L 150 28 C 280 28, 320 76, 450 76 C 580 76, 620 28, 750 28 C 880 28, 920 76, 1050 76 L 1160 76"
+                stroke="rgba(244,244,245,0.75)"
                 strokeWidth="1.75"
                 strokeLinecap="round"
               />
-              {/* Interactive Stage Nodes */}
-              {[
-                { cx: 40, cy: 30 },
-                { cx: 370, cy: 82 },
-                { cx: 700, cy: 30 },
-                { cx: 1030, cy: 82 },
-              ].map((pt, i) => (
-                <g key={i}>
-                  <circle
-                    cx={pt.cx}
-                    cy={pt.cy}
-                    r={activeStage === i ? 9 : 5}
-                    fill={activeStage === i ? "#F4F4F0" : "#18181B"}
-                    stroke={
-                      activeStage === i ? "#4B7F65" : "rgba(255,255,255,0.35)"
-                    }
-                    strokeWidth="2"
-                  />
-                </g>
-              ))}
+
+              {/* Labeled Dots directly on the curve */}
+              {CURVE_POINTS.map((pt, i) => {
+                const stage = APPROACH_STAGES[i];
+                const isActive = activeStage === i;
+                return (
+                  <g key={stage.step}>
+                    <line
+                      x1={pt.cx}
+                      y1={pt.cy}
+                      x2={pt.cx}
+                      y2={104}
+                      stroke={
+                        isActive
+                          ? "rgba(255,255,255,0.55)"
+                          : "rgba(255,255,255,0.16)"
+                      }
+                      strokeWidth="1.25"
+                      strokeDasharray="3 3"
+                    />
+                    <circle
+                      cx={pt.cx}
+                      cy={pt.cy}
+                      r={isActive ? 9 : 6}
+                      fill={isActive ? "#F4F4F0" : "#18181B"}
+                      stroke={isActive ? "#4B7F65" : "rgba(255,255,255,0.65)"}
+                      strokeWidth="2"
+                    />
+                    <text
+                      x={pt.cx}
+                      y={pt.cy - 14}
+                      textAnchor="middle"
+                      fill={isActive ? "#FFFFFF" : "#A1A1AA"}
+                      fontSize="11"
+                      fontWeight="600"
+                      letterSpacing="2"
+                    >
+                      {stage.step} · {stage.phase}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           </div>
 
-          {/* Stepped Asymmetric Stage Bands */}
-          <div className="grid gap-12 lg:grid-cols-4 lg:gap-8">
+          {/* 4 Visible Stage Columns directly connected below each dot */}
+          <div className="grid gap-8 lg:grid-cols-4 lg:gap-7">
             {APPROACH_STAGES.map((stage, idx) => {
               const isActive = activeStage === idx;
-              const isSteppedDown = idx % 2 === 1;
-
               return (
                 <article
                   key={stage.step}
                   onMouseEnter={() => setActiveStage(idx)}
                   onClick={() => setActiveStage(idx)}
                   data-cursor="STAGE"
-                  className={`protocol-stage-band group relative cursor-pointer border-l border-white/12 pl-6 transition-all duration-500 lg:border-l-0 lg:pl-0 ${
-                    isSteppedDown ? "lg:mt-14" : "lg:mt-0"
+                  className={`group relative cursor-pointer border-l pl-5 transition-colors duration-300 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-5 ${
+                    isActive
+                      ? "border-white/70"
+                      : "border-white/15 hover:border-white/40"
                   }`}
                 >
-                  {/* Vertical connecting hairline to the SVG track on desktop */}
-                  <div
-                    aria-hidden="true"
-                    className={`mb-5 hidden h-8 w-[1px] transition-colors duration-300 lg:block ${
-                      isActive ? "bg-zinc-200" : "bg-white/15"
-                    }`}
-                  />
-
-                  {/* Oversized Translucent Stage Index */}
-                  <div className="mb-3 flex items-baseline justify-between border-b border-white/10 pb-3">
+                  {/* Mobile / Tablet Dot + Stage Label */}
+                  <div className="mb-3 flex items-center gap-3 lg:hidden">
                     <span
-                      className={`font-display text-5xl font-bold leading-none tracking-tighter transition-colors duration-300 ${
-                        isActive ? "text-white" : "text-white/20 group-hover:text-white/45"
+                      aria-hidden="true"
+                      className={`-ml-[26px] h-3 w-3 shrink-0 rounded-full border-2 ${
+                        isActive
+                          ? "border-[#4B7F65] bg-zinc-100"
+                          : "border-white/50 bg-[#18181B]"
+                      }`}
+                    />
+                    <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#7AB095] uppercase">
+                      {stage.step} · {stage.phase}
+                    </span>
+                  </div>
+
+                  {/* Desktop Stage Badge + Clear Heading */}
+                  <div className="mb-2 flex items-baseline justify-between">
+                    <span
+                      className={`font-display text-3xl font-bold leading-none tracking-tight transition-colors ${
+                        isActive ? "text-white" : "text-zinc-400 group-hover:text-zinc-200"
                       }`}
                     >
                       {stage.step}
                     </span>
-                    <span
-                      className={`font-mono text-[10px] tracking-[0.22em] uppercase transition-colors ${
-                        isActive ? "text-[#7AB095]" : "text-zinc-500"
-                      }`}
-                    >
+                    <span className="hidden font-mono text-[10px] tracking-[0.2em] text-[#7AB095] uppercase lg:inline">
                       {stage.phase}
                     </span>
                   </div>
 
-                  {/* Open Typographic Narrative */}
-                  <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-zinc-100">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-white md:text-2xl">
                     {stage.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-[1.65] text-zinc-400">
+
+                  <p className="mt-2 text-sm leading-[1.65] text-zinc-300">
                     {stage.summary}
                   </p>
 
-                  {/* Minimal Editorial Dash List */}
-                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                  <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3.5">
                     {stage.details.map((detail) => (
                       <li
                         key={detail}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed text-zinc-400 transition-colors group-hover:text-zinc-300"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-zinc-400 group-hover:text-zinc-200"
                       >
                         <span className="font-mono text-zinc-500">—</span>
                         <span>{detail}</span>
@@ -200,10 +216,10 @@ export function ApproachSection() {
           </div>
         </div>
 
-        {/* Clean Editorial Footer Strip */}
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-7">
-          <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-500 uppercase">
-            EXPLORE THE COMPLETE OPERATIONAL DOCUMENTATION
+        {/* Operational Deep-Dive Links */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
+            Explore the full PeakLoop operational documentation
           </span>
           <div className="flex flex-wrap gap-3">
             <Link

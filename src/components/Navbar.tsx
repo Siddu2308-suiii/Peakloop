@@ -48,29 +48,27 @@ export function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     anchor: string
   ) => {
+    setMenuOpen(false);
     if (pathname === "/") {
       e.preventDefault();
-      setMenuOpen(false);
       scrollTo(anchor);
-    } else {
-      setMenuOpen(false);
     }
   };
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/10 bg-[#0E0E10]/90 backdrop-blur-xl py-3"
-            : "bg-[#0E0E10]/65 backdrop-blur-md py-4"
+            ? "border-b border-white/10 bg-[#0E0E10]/92 backdrop-blur-xl py-2.5"
+            : "bg-[#0E0E10]/70 backdrop-blur-md py-3.5"
         }`}
       >
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
-          {/* Official PeakLoop Logo (Unchanged inside pure black capsule) */}
+          {/* Official PeakLoop Logo with clean border framing */}
           <Link
             href="/"
-            className="group relative flex items-center rounded-lg bg-black px-2 py-1 focus:outline-none"
+            className="group relative flex items-center overflow-hidden rounded-lg border border-white/10 bg-black px-2.5 py-1.5 focus:outline-none"
             aria-label="PeakLoop Home"
           >
             <img
@@ -80,7 +78,7 @@ export function Navbar() {
             />
           </Link>
 
-          {/* Desktop Center Quick Links */}
+          {/* Desktop Quick Links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-7 lg:flex"
@@ -100,7 +98,7 @@ export function Navbar() {
                   className="group relative font-mono text-[11px] tracking-[0.16em] text-zinc-300 uppercase transition-colors hover:text-white"
                 >
                   {item.label}
-                  <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-zinc-200 transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-zinc-200 transition-all duration-200 group-hover:w-full" />
                 </Link>
               ) : (
                 <Link
@@ -111,7 +109,7 @@ export function Navbar() {
                   }`}
                 >
                   {item.label}
-                  <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-zinc-200 transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-zinc-200 transition-all duration-200 group-hover:w-full" />
                 </Link>
               )
             )}
@@ -124,7 +122,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="BOOK"
-              className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-100 uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-zinc-900 sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-100 uppercase transition-all duration-200 hover:border-white hover:bg-white hover:text-zinc-900 sm:inline-flex"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#4B7F65]" />
               Book a Call
@@ -149,60 +147,43 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Fullscreen Editorial Menu Overlay */}
+      {/* Responsive Menu Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={{
-              opacity: 1,
-              clipPath: "inset(0 0 0% 0)",
-              transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] },
-            }}
-            exit={{
-              opacity: 0,
-              clipPath: "inset(0 0 100% 0)",
-              transition: { duration: 0.35, ease: [0.76, 0, 0.24, 1] },
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.22 } }}
+            exit={{ opacity: 0, transition: { duration: 0.18 } }}
             className="fixed inset-0 z-40 overflow-y-auto bg-[#0E0E10]/98 pt-24 pb-12 backdrop-blur-2xl"
           >
-            <div className="mx-auto grid max-w-[1320px] gap-12 px-6 md:grid-cols-12 md:px-12">
+            <div className="mx-auto grid max-w-[1320px] gap-10 px-6 md:grid-cols-12 md:px-12">
               <div className="md:col-span-7">
-                <p className="mb-6 font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
+                <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
                   NAVIGATION // INDEX
                 </p>
                 <div className="flex flex-col divide-y divide-white/10">
-                  {NAV_LINKS.map((item, idx) => (
-                    <motion.div
+                  {NAV_LINKS.map((item) => (
+                    <Link
                       key={item.num}
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                        transition: { delay: 0.08 + idx * 0.035, duration: 0.35 },
-                      }}
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.anchor)}
+                      className="group flex items-baseline justify-between py-3.5 transition-colors"
                     >
-                      <Link
-                        href={item.href}
-                        onClick={(e) => handleNavClick(e, item.anchor)}
-                        className="group flex items-baseline justify-between py-3.5 transition-colors"
-                      >
-                        <div className="flex items-baseline gap-5">
-                          <span className="font-mono text-xs text-zinc-500">
-                            {item.num}
-                          </span>
-                          <span className="font-display text-2xl font-semibold tracking-tight text-zinc-100 transition-transform duration-300 group-hover:translate-x-2.5 group-hover:text-white md:text-4xl">
-                            {item.label}
-                          </span>
-                        </div>
-                        <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white" />
-                      </Link>
-                    </motion.div>
+                      <div className="flex items-baseline gap-5">
+                        <span className="font-mono text-xs text-zinc-500">
+                          {item.num}
+                        </span>
+                        <span className="font-display text-2xl font-semibold tracking-tight text-zinc-100 transition-transform duration-200 group-hover:translate-x-2 group-hover:text-white md:text-4xl">
+                          {item.label}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                    </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between gap-10 border-t border-white/10 pt-8 md:col-span-5 md:border-t-0 md:border-l md:pl-12 md:pt-0">
+              <div className="flex flex-col justify-between gap-8 border-t border-white/10 pt-8 md:col-span-5 md:border-t-0 md:border-l md:pl-12 md:pt-0">
                 <div>
                   <p className="mb-4 font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
                     DEEP DIVES
@@ -229,7 +210,7 @@ export function Navbar() {
                   </div>
                 </div>
 
-                <div className="space-y-5">
+                <div className="space-y-4">
                   <p className="font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
                     DIRECT CHANNEL
                   </p>
@@ -251,7 +232,7 @@ export function Navbar() {
                     href={PEAKLOOP_CONTACT.calendlyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-100 px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.16em] text-zinc-900 uppercase transition-transform hover:scale-[1.01] hover:bg-white"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-100 px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.16em] text-zinc-900 uppercase transition-colors hover:bg-white"
                   >
                     Book 30-Min Strategy Call
                     <ArrowUpRight className="h-4 w-4" />

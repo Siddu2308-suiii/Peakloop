@@ -1,65 +1,36 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PEAKLOOP_SERVICES, PEAKLOOP_CONTACT } from "@/data/peakloop";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function ServicesSection() {
   const [activeId, setActiveId] = useState<string>(PEAKLOOP_SERVICES[0].id);
-  const sectionRef = useRef<HTMLElement>(null);
 
   const activeService =
     PEAKLOOP_SERVICES.find((s) => s.id === activeId) ?? PEAKLOOP_SERVICES[0];
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduced) return;
-
-      gsap.from(".service-row-anim", {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.07,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="services"
-      ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#141417] py-20 text-zinc-100 md:py-28"
+      className="scroll-mt-20 relative border-t border-white/10 bg-[#141417] py-16 text-zinc-100 md:py-22"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         {/* Section Header */}
-        <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="mb-10 grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <span className="mb-3 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-              02 // CAPABILITIES &amp; SERVICES
+            <span className="mb-2.5 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
+              02 // Capabilities &amp; Services
             </span>
-            <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-zinc-100 md:text-4xl lg:text-[2.75rem]">
-              One Roof. <span className="text-zinc-400">Synchronized Execution.</span>
+            <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-zinc-100 md:text-4xl lg:text-[2.6rem]">
+              One Roof.{" "}
+              <span className="text-zinc-400">Synchronized Execution.</span>
             </h2>
           </div>
           <p className="text-sm leading-[1.7] text-zinc-400 md:col-span-5 md:text-[15px]">
-            From initial niche strategy to final cut and weekly retention
-            audits—strategist, scriptwriter, director, editor, and analyst work
-            as a unified unit.
+            Five integrated capabilities covering strategy, production
+            direction, post-production, distribution, and weekly optimization.
           </p>
         </div>
 
@@ -69,14 +40,14 @@ export function ServicesSection() {
             {PEAKLOOP_SERVICES.map((service) => {
               const isActive = service.id === activeId;
               return (
-                <div key={service.id} className="service-row-anim">
+                <div key={service.id}>
                   <button
                     type="button"
                     onClick={() => setActiveId(service.id)}
                     onMouseEnter={() => setActiveId(service.id)}
                     data-cursor="VIEW"
                     aria-expanded={isActive}
-                    className="group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors focus:outline-none md:py-6"
+                    className="group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors focus:outline-none md:py-5.5"
                   >
                     <div className="flex items-baseline gap-4 md:gap-6">
                       <span
@@ -91,7 +62,7 @@ export function ServicesSection() {
                           {service.category}
                         </span>
                         <h3
-                          className={`font-display text-lg font-semibold tracking-tight transition-all duration-300 md:text-2xl ${
+                          className={`font-display text-lg font-semibold tracking-tight transition-all duration-200 md:text-2xl ${
                             isActive
                               ? "translate-x-1.5 text-white"
                               : "text-zinc-300 group-hover:translate-x-1 group-hover:text-white"
@@ -103,7 +74,7 @@ export function ServicesSection() {
                     </div>
 
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                         isActive
                           ? "border-zinc-100 bg-zinc-100 text-zinc-950 rotate-45"
                           : "border-white/15 text-zinc-400 group-hover:border-white/40"
@@ -120,7 +91,7 @@ export function ServicesSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        transition={{ duration: 0.25, ease: "easeOut" }}
                         className="overflow-hidden lg:hidden"
                       >
                         <div className="space-y-3 pb-5 pl-8">
@@ -152,14 +123,14 @@ export function ServicesSection() {
 
           {/* Sticky Preview Panel (Desktop) */}
           <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28 rounded-2xl border border-white/10 bg-[#1B1B20] p-7">
+            <div className="sticky top-24 rounded-2xl border border-white/10 bg-[#1B1B20] p-7">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
                   className="space-y-5"
                 >
                   <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -187,7 +158,7 @@ export function ServicesSection() {
 
                   <div className="space-y-2.5 border-t border-white/10 pt-4">
                     <span className="block font-mono text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
-                      INCLUDED DELIVERABLES
+                      Included Deliverables
                     </span>
                     <ul className="space-y-2">
                       {activeService.deliverables.map((item) => (
@@ -209,9 +180,9 @@ export function ServicesSection() {
                       href={PEAKLOOP_CONTACT.calendlyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-100 px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.16em] text-zinc-950 uppercase transition-all hover:bg-white"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-100 px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.16em] text-zinc-950 uppercase transition-colors hover:bg-white"
                     >
-                      Deploy This Module
+                      Book a Call for This Module
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>

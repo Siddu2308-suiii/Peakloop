@@ -1,97 +1,67 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { PEAKLOOP_CONTACT } from "@/data/peakloop";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const VERIFIED_STANDARDS = [
   {
     value: ">70%",
-    label: "First-3-Second Hook Hold Target",
+    label: "3-Second Hook Hold Target",
     detail:
-      "Every opening visual and line is engineered to stop the scroll and retain viewers past second three.",
+      "Opening visuals and lines are structured to stop the scroll and retain viewers past second three.",
   },
   {
     value: "30+",
-    label: "Validated Concepts Per Batch",
+    label: "Validated Concepts Per Sprint",
     detail:
-      "Built from reverse-engineered niche outliers so founders and creators never face a blank camera.",
+      "Derived from niche outlier research so creators and founders never step onto set without a script.",
   },
   {
     value: "4-in-1",
-    label: "Synchronized Creative Pod",
+    label: "Integrated Growth Pod",
     detail:
-      "Strategist, scriptwriter, cinematic editor, and retention analyst operating under one roof.",
+      "Strategy, scripting, editing, and analytics run inside one synchronized workflow.",
   },
   {
     value: "7-Day",
     label: "Weekly Optimization Cadence",
     detail:
-      "Retention graphs are reviewed weekly—cutting weak angles and doubling down on winning formats.",
+      "Retention graphs are reviewed every week to cut weak angles and scale proven formats.",
   },
 ];
 
 export function TestimonialsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduced) return;
-
-      gsap.from(".proof-card-anim", {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".proof-grid",
-          start: "top 82%",
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="proof"
-      ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#18181B] py-20 text-zinc-100 md:py-28"
+      className="scroll-mt-20 relative border-t border-white/10 bg-[#18181B] py-16 text-zinc-100 md:py-22"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="mb-3 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-              06 // VERIFIED BENCHMARKS &amp; CLIENT PROOF
+            <span className="mb-2.5 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
+              06 // Verified Benchmarks &amp; Client Proof
             </span>
-            <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-white md:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-white md:text-4xl lg:text-[2.6rem]">
               Zero Fabricated Claims.{" "}
               <span className="text-zinc-400">Clear Standards.</span>
             </h2>
           </div>
           <p className="text-sm leading-[1.7] text-zinc-400 lg:col-span-5 md:text-[15px]">
-            We protect partner confidentiality—so we never publish invented
-            quotes. Every engagement runs against documented operational
-            benchmarks and live private walkthroughs.
+            PeakLoop protects client confidentiality—we never publish invented
+            quotes. Every engagement is measured against documented benchmarks
+            and private live walkthroughs.
           </p>
         </div>
 
-        {/* Clean Hairline Grid (Zero Rounded Boxes) */}
-        <div className="proof-grid grid border-y border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid border-y border-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {VERIFIED_STANDARDS.map((item, idx) => (
             <div
               key={item.label}
-              className={`proof-card-anim flex flex-col justify-between py-7 sm:px-6 ${
-                idx > 0 ? "border-t border-white/10 sm:border-t-0 lg:border-l" : "lg:pl-0"
+              className={`flex flex-col justify-between py-7 sm:px-6 ${
+                idx > 0
+                  ? "border-t border-white/10 sm:border-t-0 lg:border-l"
+                  : "lg:pl-0"
               } ${idx === 2 ? "sm:border-t lg:border-t-0" : ""} ${
                 idx === 1 || idx === 3 ? "sm:border-l" : ""
               }`}
@@ -111,7 +81,6 @@ export function TestimonialsSection() {
           ))}
         </div>
 
-        {/* Private Client Vault Notice */}
         <div className="mt-10 flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#202025] p-6 md:flex-row md:items-center md:p-8">
           <div className="flex max-w-2xl items-start gap-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-zinc-200">
@@ -119,7 +88,7 @@ export function TestimonialsSection() {
             </div>
             <div>
               <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
-                PRIVATE PARTNER PROOF &amp; REFERENCES
+                Private Partner Proof &amp; References
               </span>
               <h3 className="mt-1 font-display text-lg font-semibold text-white md:text-xl">
                 Review live client retention audits &amp; references on your discovery call.

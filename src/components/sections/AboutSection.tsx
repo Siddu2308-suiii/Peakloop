@@ -9,7 +9,7 @@ import { InfinityMark } from "@/components/InfinityMark";
 gsap.registerPlugin(ScrollTrigger);
 
 const STORY_WORDS =
-  "Creating content is easy. Building an audience that trusts and buys is not. PeakLoop replaces scattered guesswork with one synchronized growth engine—turning raw expertise into compounding authority and measurable pipeline.".split(
+  "Creating content is easy. Building an audience that trusts and buys is not. PeakLoop replaces guesswork with a structured growth framework—turning raw expertise into long-term brand authority.".split(
     " "
   );
 
@@ -38,31 +38,19 @@ export function AboutSection() {
 
       gsap.fromTo(
         ".about-word",
-        { opacity: 0.22 },
+        { opacity: 0.35 },
         {
           opacity: 1,
-          stagger: 0.05,
+          stagger: 0.04,
           ease: "none",
           scrollTrigger: {
             trigger: ".about-story-trigger",
-            start: "top 78%",
-            end: "bottom 58%",
+            start: "top 85%",
+            end: "bottom 65%",
             scrub: true,
           },
         }
       );
-
-      gsap.from(".about-pillar-item", {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".about-pillars-grid",
-          start: "top 82%",
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -72,23 +60,22 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-black/10 bg-[#F4F4F0] py-20 text-[#111113] md:py-28"
+      className="scroll-mt-20 relative overflow-hidden border-t border-black/10 bg-[#F4F4F0] py-16 text-[#111113] md:py-22"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        {/* Asymmetric 12-Col Editorial Narrative */}
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Sticky Left Rail */}
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Left Rail */}
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28 space-y-5">
+            <div className="lg:sticky lg:top-24 space-y-5">
               <span className="block font-mono text-[11px] tracking-[0.22em] text-[#52525B] uppercase">
-                01 // ABOUT PEAKLOOP
+                01 // About PeakLoop
               </span>
 
               <h2 className="font-display text-2xl font-bold leading-[1.15] tracking-tight text-[#111113] md:text-3xl">
                 Transforming Creators Into Enduring Brands.
               </h2>
 
-              <div className="inline-flex items-center rounded-xl bg-[#0B0B0D] px-4 py-2.5 shadow-sm">
+              <div className="inline-flex items-center overflow-hidden rounded-lg border border-black/10 bg-black px-3 py-2 shadow-sm">
                 <img
                   src={PEAKLOOP_CONTACT.logoPath}
                   alt="PeakLoop Official Mark"
@@ -96,22 +83,22 @@ export function AboutSection() {
                 />
               </div>
 
-              <p className="max-w-xs text-sm leading-relaxed text-[#52525B]">
-                A performance-driven content and marketing agency engineered for
-                high-impact short-form video and sustainable organic growth.
+              <p className="max-w-xs text-sm leading-[1.65] text-[#52525B]">
+                PeakLoop is a performance-driven content agency built for
+                short-form video and sustainable organic scale.
               </p>
             </div>
           </div>
 
-          {/* Right Scroll-Scrubbed Storytelling */}
+          {/* Right Narrative */}
           <div className="lg:col-span-8">
             <div className="about-story-trigger">
-              <p className="font-display text-xl font-medium leading-[1.38] tracking-tight text-[#111113] sm:text-2xl lg:text-[1.85rem]">
+              <p className="font-display text-xl font-medium leading-[1.38] tracking-tight text-[#111113] sm:text-2xl lg:text-[1.8rem]">
                 {STORY_WORDS.map((word, idx) => (
                   <span
                     key={`${word}-${idx}`}
                     className={`about-word inline-block mr-[0.27em] ${
-                      word.includes("PeakLoop") || word.includes("pipeline.")
+                      word.includes("PeakLoop") || word.includes("authority.")
                         ? "font-semibold text-[#111113] underline decoration-[#4B7F65]/60 decoration-2 underline-offset-4"
                         : ""
                     }`}
@@ -122,36 +109,35 @@ export function AboutSection() {
               </p>
             </div>
 
-            {/* Two-Column Editorial Truths */}
-            <div className="about-pillars-grid mt-14 grid gap-8 border-t border-black/10 pt-10 md:grid-cols-2">
-              <div className="about-pillar-item space-y-3">
+            <div className="mt-12 grid gap-8 border-t border-black/10 pt-8 md:grid-cols-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] tracking-[0.2em] text-[#4B7F65] uppercase">
-                    OUR MISSION
+                    Our Mission
                   </span>
                   <InfinityMark className="h-4 w-9" tone="dark" />
                 </div>
                 <h3 className="font-display text-xl font-semibold text-[#111113]">
-                  Scale faster through retention-first storytelling.
+                  Help creators grow smarter and faster.
                 </h3>
                 <p className="text-sm leading-[1.7] text-[#52525B]">
-                  Every creator and brand deserves proven systems that remove
-                  guesswork—freeing you to focus on your expertise while we
-                  engineer attention, trust, and inbound demand.
+                  Every founder and creator deserves a proven growth framework
+                  that frees them to focus on their craft while content works
+                  reliably in the background.
                 </p>
               </div>
 
-              <div className="about-pillar-item space-y-3 md:border-l md:border-black/10 md:pl-8">
+              <div className="space-y-2.5 md:border-l md:border-black/10 md:pl-8">
                 <span className="block font-mono text-[11px] tracking-[0.2em] text-[#71717A] uppercase">
-                  THE PRINCIPLE
+                  Core Principle
                 </span>
                 <h3 className="font-display text-xl font-semibold text-[#111113]">
                   Precision beats random volume.
                 </h3>
                 <p className="text-sm leading-[1.7] text-[#52525B]">
-                  We pair competitive niche research with psychological hook
-                  frameworks and disciplined post-production so every video
-                  serves a measurable business outcome.
+                  By pairing competitive niche research with disciplined
+                  storytelling, every published video serves a clear business
+                  outcome rather than vanity metrics.
                 </p>
               </div>
             </div>
@@ -159,8 +145,8 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* Subtle Stone Marquee Band */}
-      <div className="mt-16 overflow-hidden border-y border-black/10 bg-[#EAEAE4] py-4">
+      {/* Marquee Band */}
+      <div className="mt-14 overflow-hidden border-y border-black/10 bg-[#EAEAE4] py-4">
         <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
           {[...BUILT_FOR, ...BUILT_FOR].map((item, i) => (
             <div key={`${item}-${i}`} className="flex items-center gap-8">

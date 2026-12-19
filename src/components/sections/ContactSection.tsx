@@ -40,20 +40,19 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/10 bg-[#0E0E10] py-20 text-zinc-100 md:py-28"
+      className="scroll-mt-20 relative overflow-hidden border-t border-white/10 bg-[#0E0E10] py-16 text-zinc-100 md:py-22"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
-        <div className="mb-12 flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-5">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-            07 // INITIATE YOUR GROWTH LOOP
+            07 // Initiate Your Growth Loop
           </span>
           <InfinityMark className="h-6 w-14" tone="light" />
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left Refined Editorial Headline & Direct Channels */}
-          <div className="space-y-8 lg:col-span-7">
-            <h2 className="font-display text-[clamp(2rem,3.9vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-white">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="space-y-7 lg:col-span-7">
+            <h2 className="font-display text-[clamp(2rem,3.8vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-white">
               Ready to build a repeatable{" "}
               <span className="italic font-semibold text-zinc-400">
                 growth loop?
@@ -72,14 +71,13 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="BOOK"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-zinc-100 px-7 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-zinc-950 uppercase transition-all duration-300 hover:bg-white hover:scale-[1.02]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-zinc-100 px-7 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-zinc-950 uppercase transition-all duration-200 hover:scale-[1.02] hover:bg-white"
               >
                 Book 30-Min Call via Calendly
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            {/* Direct Contact Strip */}
             <div className="grid gap-4 pt-2 sm:grid-cols-2">
               <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#151518] p-4">
                 <a
@@ -89,7 +87,7 @@ export function ContactSection() {
                   <Mail className="h-4 w-4 shrink-0 text-zinc-400" />
                   <div className="min-w-0">
                     <span className="block font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
-                      EMAIL
+                      Email
                     </span>
                     <span className="block truncate text-sm font-medium text-zinc-200 hover:text-white">
                       {PEAKLOOP_CONTACT.email}
@@ -118,7 +116,7 @@ export function ContactSection() {
                   <Phone className="h-4 w-4 shrink-0 text-zinc-400" />
                   <div className="min-w-0">
                     <span className="block font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
-                      PHONE / WHATSAPP
+                      Phone / WhatsApp
                     </span>
                     <span className="block truncate text-sm font-medium text-zinc-200 hover:text-white">
                       {PEAKLOOP_CONTACT.phone}
@@ -141,7 +139,6 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Quick Brief Form */}
           <div className="lg:col-span-5">
             <form
               onSubmit={handleSubmit}
@@ -149,7 +146,7 @@ export function ContactSection() {
             >
               <div className="border-b border-white/10 pb-4">
                 <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
-                  DIRECT BRIEF
+                  Direct Brief
                 </span>
                 <h3 className="mt-1 font-display text-xl font-bold text-white">
                   Send a Growth Brief
@@ -211,7 +208,7 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-all hover:bg-zinc-100 hover:text-zinc-950"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-zinc-100 hover:text-zinc-950"
               >
                 {submitted ? "Mail Client Opened ✓" : "Compose Email Brief"}
                 <ArrowUpRight className="h-3.5 w-3.5" />
