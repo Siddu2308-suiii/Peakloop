@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg-charcoal: #0e0e10;
+  --bg-charcoal-soft: #141417;
+  --bg-slate: #1c1c20;
+  --bg-light: #f4f4f0;
+  --bg-stone: #eaeae4;
+  --text-light: #f7f7f4;
+  --text-light-muted: #a1a1aa;
+  --text-dark: #111113;
+  --text-dark-muted: #52525b;
+  --accent-muted: #4b7f65;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-light: rgba(17, 17, 19, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: #0e0e10;
+    color: #f7f7f4;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0e0e10;
+    color: #f7f7f4;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #18181b;
+    color: #f7f7f4;
+  }
+}
+
+.font-display {
+  font-family: var(--font-syne), sans-serif;
+}
+
+.font-sans {
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Subtle editorial outline styles */
+.text-stroke-subtle {
+  -webkit-text-stroke: 1px rgba(247, 247, 244, 0.42);
+  color: transparent;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke: 1px rgba(17, 17, 19, 0.35);
+  color: transparent;
+}
+
+/* Infinity trace dash animation */
+@keyframes infinityTrace {
+  0% {
+    stroke-dashoffset: 620;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-infinity-trace {
+  stroke-dasharray: 160 460;
+  animation: infinityTrace 5s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(247, 247, 244, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-infinity-trace,
+  .animate-marquee {
+    animation: none !important;
+  }
+}

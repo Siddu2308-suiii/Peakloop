@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
     <url>
         <loc>https://www.peakloopagency.com/</loc>
     </url>
-
     <url>
-        <loc>https://www.peakloopagency.com/system.html</loc>
+        <loc>https://www.peakloopagency.com/system</loc>
     </url>
-
     <url>
-        <loc>https://www.peakloopagency.com/protocol.html</loc>
+        <loc>https://www.peakloopagency.com/protocol</loc>
     </url>
-
 </urlset>
