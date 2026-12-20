@@ -31,7 +31,7 @@ export function PortfolioSection() {
         <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
           <div>
             <span className="mb-2.5 block font-mono text-[11px] tracking-[0.22em] text-[#52525B] uppercase">
-              03 // Production Showcase
+              02 // Production Showcase
             </span>
             <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-[#111113] md:text-4xl lg:text-[2.6rem]">
               Engineered Content Formats.

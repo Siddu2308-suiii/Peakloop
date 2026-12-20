@@ -40,11 +40,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-white">
-                  Services
-                </Link>
-              </li>
-              <li>
                 <Link href="/#portfolio" className="hover:text-white">
                   Production Showcase
                 </Link>

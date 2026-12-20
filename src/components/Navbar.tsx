@@ -10,12 +10,10 @@ import { useSmoothScroll } from "./SmoothScrollProvider";
 
 const NAV_LINKS = [
   { num: "01", label: "About", href: "/#about", anchor: "#about" },
-  { num: "02", label: "Services", href: "/#services", anchor: "#services" },
-  { num: "03", label: "Work", href: "/#portfolio", anchor: "#portfolio" },
-  { num: "04", label: "Protocol", href: "/#approach", anchor: "#approach" },
-  { num: "05", label: "Why PeakLoop", href: "/#why-peakloop", anchor: "#why-peakloop" },
-  { num: "06", label: "Proof", href: "/#proof", anchor: "#proof" },
-  { num: "07", label: "Contact", href: "/#contact", anchor: "#contact" },
+  { num: "02", label: "Work", href: "/#portfolio", anchor: "#portfolio" },
+  { num: "03", label: "Protocol", href: "/#approach", anchor: "#approach" },
+  { num: "04", label: "Why PeakLoop", href: "/#why-peakloop", anchor: "#why-peakloop" },
+  { num: "05", label: "Contact", href: "/#contact", anchor: "#contact" },
 ];
 
 const DEEP_ROUTES = [
@@ -65,16 +63,16 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
-          {/* Official PeakLoop Logo with clean border framing */}
+          {/* Official PeakLoop Logo (Medium, clean balanced sizing) */}
           <Link
             href="/"
-            className="group relative flex items-center overflow-hidden rounded-lg border border-white/10 bg-black px-2.5 py-1.5 focus:outline-none"
+            className="group relative flex items-center overflow-hidden rounded-lg border border-white/10 bg-black px-3 py-1.5 focus:outline-none"
             aria-label="PeakLoop Home"
           >
             <img
               src={PEAKLOOP_CONTACT.logoPath}
               alt="PeakLoop Agency Logo"
-              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] md:h-8"
+              className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] md:h-11"
             />
           </Link>
 
@@ -85,7 +83,6 @@ export function Navbar() {
           >
             {[
               { label: "About", anchor: "#about", href: "/#about" },
-              { label: "Services", anchor: "#services", href: "/#services" },
               { label: "Work", anchor: "#portfolio", href: "/#portfolio" },
               { label: "Protocol", anchor: "#approach", href: "/#approach" },
               { label: "System", anchor: "", href: "/system" },

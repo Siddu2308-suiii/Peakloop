@@ -13,7 +13,7 @@ export function WhyPeakLoopSection() {
         <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <span className="mb-2.5 block font-mono text-[11px] tracking-[0.22em] text-[#52525B] uppercase">
-              05 // Why PeakLoop
+              04 // Why PeakLoop
             </span>
             <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-[#111113] md:text-4xl lg:text-[2.6rem]">
               Built for Outcomes,{" "}

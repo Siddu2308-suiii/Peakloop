@@ -9,106 +9,6 @@ export const PEAKLOOP_CONTACT = {
   logoPath: "/LOGO_main.jpeg",
 };
 
-export interface ServiceItem {
-  id: string;
-  index: string;
-  title: string;
-  category: string;
-  headline: string;
-  description: string;
-  deliverables: string[];
-  metricLabel: string;
-  metricValue: string;
-}
-
-export const PEAKLOOP_SERVICES: ServiceItem[] = [
-  {
-    id: "strategy",
-    index: "01",
-    title: "Content Strategy & Market Research",
-    category: "STRATEGY",
-    headline: "Reverse-engineer winning niche patterns before recording a single clip.",
-    description:
-      "We map your ideal buyer avatar, audit top-performing competitors, and define clear content pillars built for one primary platform and audience.",
-    deliverables: [
-      "Competitor & niche outlier audits",
-      "Ideal buyer & viewer avatar mapping",
-      "30+ validated content concepts per batch",
-      "Platform-specific content pillar plan",
-    ],
-    metricLabel: "CONCEPT BANK",
-    metricValue: "30+ / BATCH",
-  },
-  {
-    id: "production",
-    index: "02",
-    title: "Scripting & Batch Production Direction",
-    category: "CREATION",
-    headline: "Lock packaging and hooks first, then film a month of content in hours.",
-    description:
-      "We write scroll-stopping scripts and guide your framing, lighting, gear, and vocal pacing through structured batch-recording sessions.",
-    deliverables: [
-      "Title, packaging & hook scripting",
-      "Framing, lighting & audio setup guidance",
-      "Guided 2-hour batch-filming workflows",
-      "On-camera delivery & pacing feedback",
-    ],
-    metricLabel: "HOOK TARGET",
-    metricValue: ">70% 3S HOLD",
-  },
-  {
-    id: "editing",
-    index: "03",
-    title: "Cinematic Video Editing & Motion",
-    category: "CREATION",
-    headline: "Turn raw talking-head footage into high-retention visual stories.",
-    description:
-      "Every cut is built around viewer retention—pairing tight pacing with bespoke motion graphics, color grading, visual proof, and layered sound design.",
-    deliverables: [
-      "Retention-first pacing & cuts",
-      "Custom motion graphics & 3D tracking",
-      "Color grading & supporting B-roll proof",
-      "Layered sound design & final script QA",
-    ],
-    metricLabel: "QUALITY BAR",
-    metricValue: "MICRO-DOC GRADE",
-  },
-  {
-    id: "marketing",
-    index: "04",
-    title: "End-to-End Organic Distribution",
-    category: "DISTRIBUTION",
-    headline: "Consistent weekly publishing designed to build authority and inbound leads.",
-    description:
-      "We handle packaging polish, captions, publishing cadence, and profile alignment so every video compounds trust with your target market.",
-    deliverables: [
-      "Idea-to-publish workflow ownership",
-      "Captions, metadata & packaging polish",
-      "Predictable weekly publishing cadence",
-      "Inbound funnel & CTA alignment",
-    ],
-    metricLabel: "OWNERSHIP",
-    metricValue: "END-TO-END",
-  },
-  {
-    id: "growth",
-    index: "05",
-    title: "Retention Analytics & Growth Loops",
-    category: "OPTIMIZATION",
-    headline: "Cut what stalls and double down on what converts—every single week.",
-    description:
-      "We audit retention drop-offs frame by frame, run rapid hook A/B tests, and feed winning signals straight into the next ideation sprint.",
-    deliverables: [
-      "Frame-by-frame retention graph audits",
-      "Rapid hook & format A/B testing",
-      "Weekly kill-or-scale iteration reviews",
-      "Pipeline & conversion attribution",
-    ],
-    metricLabel: "CADENCE",
-    metricValue: "WEEKLY LOOP",
-  },
-];
-
 export interface ShowcaseProject {
   id: string;
   index: string;
@@ -197,58 +97,76 @@ export const PORTFOLIO_SHOWCASES: ShowcaseProject[] = [
   },
 ];
 
-export interface ApproachStage {
-  step: string;
-  phase: string;
+export interface ReelProtocolStep {
+  id: string;
+  num: string;
+  side: "left" | "right";
+  row: 0 | 1 | 2;
   title: string;
-  summary: string;
-  details: string[];
+  description: string;
+  tag: string;
 }
 
-export const APPROACH_STAGES: ApproachStage[] = [
+export const PROTOCOL_REEL_STEPS: ReelProtocolStep[] = [
   {
-    step: "01",
-    phase: "STRATEGY",
-    title: "Strategy",
-    summary: "Map market geometry, buyer pain points, and winning niche patterns.",
-    details: [
-      "Single-niche, single-platform focus",
-      "Competitor & outlier reverse-engineering",
-      "30+ validated concepts per sprint",
-    ],
+    id: "idea",
+    num: "01",
+    side: "left",
+    row: 0,
+    title: "Idea",
+    tag: "NICHE VALIDATION",
+    description:
+      "We study winning videos in your niche. We keep the proven topic and add your angle and proof. Every idea must help your ideal viewer.",
   },
   {
-    step: "02",
-    phase: "CREATION",
-    title: "Creation",
-    summary: "Package, script, direct, and edit with cinematic retention craft.",
-    details: [
-      "Packaging-first hooks (>70% 3s hold target)",
-      "Guided 2-hour batch-filming direction",
-      "Motion graphics, grading & sound design",
-    ],
+    id: "hook",
+    num: "02",
+    side: "left",
+    row: 1,
+    title: "Hook",
+    tag: "FIRST 3 SECONDS",
+    description:
+      "We start with the strongest opening visual. We write short lines: context, interrupt, twist. Spoken, text, and visual hook all say the same thing.",
   },
   {
-    step: "03",
-    phase: "DISTRIBUTION",
-    title: "Distribution",
-    summary: "Publish consistently to build algorithmic momentum and authority.",
-    details: [
-      "Strategic captions & weekly cadence",
-      "Category positioning that pre-sells buyers",
-      "Coordinated publishing with zero friction",
-    ],
+    id: "storytelling",
+    num: "03",
+    side: "left",
+    row: 2,
+    title: "Storytelling",
+    tag: "RETENTION ARC",
+    description:
+      "We write the first and last line before the middle. We link every beat with \"but\" and \"therefore\". We rehook every 20–25 seconds.",
   },
   {
-    step: "04",
-    phase: "OPTIMIZATION",
-    title: "Optimization",
-    summary: "Audit retention graphs weekly and feed winners into the next cycle.",
-    details: [
-      "Rapid A/B hook & format diagnostics",
-      "Drop underperforming angles early",
-      "Scale winning formats every week",
-    ],
+    id: "visual-layout",
+    num: "04",
+    side: "right",
+    row: 0,
+    title: "Visual Layout",
+    tag: "9:16 COMPOSITION",
+    description:
+      "We use one repeatable layout for your brand. Every line gets matching B-roll or a screen capture. The visual changes every 1–3 seconds.",
+  },
+  {
+    id: "motion-sound",
+    num: "05",
+    side: "right",
+    row: 1,
+    title: "Motion and Sound",
+    tag: "PACING & SFX",
+    description:
+      "We add zooms, tracking, and keyframes on key moments. Captions stay clean, in one font and colour. SFX and whooshes go on every movement and text.",
+  },
+  {
+    id: "cta-publish",
+    num: "06",
+    side: "right",
+    row: 2,
+    title: "CTA and Publish",
+    tag: "CONVERSION LOOP",
+    description:
+      "We offer a free resource tied to the video's problem. We write an SEO caption with a keyword CTA. We post, then track saves, shares, and leads.",
   },
 ];
 

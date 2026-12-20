@@ -45,7 +45,7 @@ export function ContactSection() {
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-5">
           <span className="font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-            07 // Initiate Your Growth Loop
+            05 // Initiate Your Growth Loop
           </span>
           <InfinityMark className="h-6 w-14" tone="light" />
         </div>
