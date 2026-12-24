@@ -4,23 +4,23 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PEAKLOOP_CONTACT } from "@/data/peakloop";
-import { InfinityMark } from "@/components/InfinityMark";
+import { SectionLabel } from "@/components/SectionLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STORY_WORDS =
-  "Creating content is easy. Building an audience that trusts and buys is not. PeakLoop replaces guesswork with a structured growth framework—turning raw expertise into long-term brand authority.".split(
+  "Creating content is easy. Building an audience that trusts and buys is not. PeakLoop replaces guesswork with a structured growth system, turning your expertise into long-term brand authority.".split(
     " "
   );
 
 const BUILT_FOR = [
-  "Content Creators",
-  "Personal Brands",
-  "B2B Founders",
-  "Influencers",
+  "Local Businesses",
+  "D2C Brands",
+  "Founders",
   "Coaches & Consultants",
-  "Digital Educators",
-  "Creative Professionals",
+  "Clinics & Studios",
+  "Course Creators",
+  "Niche Experts",
 ];
 
 export function AboutSection() {
@@ -67,25 +67,24 @@ export function AboutSection() {
           {/* Left Rail */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24 space-y-5">
-              <span className="block font-mono text-[11px] tracking-[0.22em] text-[#52525B] uppercase">
-                01 // About PeakLoop
-              </span>
+              <SectionLabel label="ABOUT PEAKLOOP" tone="light" />
 
-              <h2 className="font-display text-2xl font-bold leading-[1.15] tracking-tight text-[#111113] md:text-3xl">
-                Transforming Creators Into Enduring Brands.
+              <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#111113] md:text-4xl">
+                Turning Expertise Into Enduring Brands.
               </h2>
 
-              <div className="inline-flex items-center overflow-hidden rounded-lg border border-black/10 bg-black px-3 py-2 shadow-sm">
+              <div className="inline-flex items-center overflow-hidden rounded-lg border border-black/10 bg-black px-3.5 py-2 shadow-sm">
                 <img
                   src={PEAKLOOP_CONTACT.logoPath}
                   alt="PeakLoop Official Mark"
-                  className="h-7 w-auto object-contain"
+                  className="h-9 w-auto object-contain md:h-11"
                 />
               </div>
 
-              <p className="max-w-xs text-sm leading-[1.65] text-[#52525B]">
-                PeakLoop is a performance-driven content agency built for
-                short-form video and sustainable organic scale.
+              <p className="font-sans max-w-xs text-sm font-normal leading-[1.65] tracking-[-0.01em] text-[#52525B]">
+                PeakLoop is a short-form content agency for local businesses,
+                D2C brands and founders, built for retention and sustainable
+                organic growth.
               </p>
             </div>
           </div>
@@ -93,13 +92,13 @@ export function AboutSection() {
           {/* Right Narrative */}
           <div className="lg:col-span-8">
             <div className="about-story-trigger">
-              <p className="font-display text-xl font-medium leading-[1.38] tracking-tight text-[#111113] sm:text-2xl lg:text-[1.8rem]">
+              <p className="font-sans text-xl font-normal leading-[1.38] tracking-[-0.02em] text-[#111113] sm:text-2xl lg:text-[1.9rem]">
                 {STORY_WORDS.map((word, idx) => (
                   <span
                     key={`${word}-${idx}`}
                     className={`about-word inline-block mr-[0.27em] ${
                       word.includes("PeakLoop") || word.includes("authority.")
-                        ? "font-semibold text-[#111113] underline decoration-[#4B7F65]/60 decoration-2 underline-offset-4"
+                        ? "font-medium text-[#111113] underline decoration-[#4B7F65]/60 decoration-2 underline-offset-4"
                         : ""
                     }`}
                   >
@@ -110,35 +109,43 @@ export function AboutSection() {
             </div>
 
             <div className="mt-12 grid gap-8 border-t border-black/10 pt-8 md:grid-cols-2">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-[#4B7F65] uppercase">
-                    Our Mission
-                  </span>
-                  <InfinityMark className="h-4 w-9" tone="dark" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-[#111113]">
-                  Help creators grow smarter and faster.
+              <div className="space-y-3">
+                <span className="block font-sans text-[11px] font-bold tracking-[0.12em] text-[#4B7F65] uppercase">
+                  Our Mission
+                </span>
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
+                  Help businesses and founders grow smarter, with content that
+                  compounds.
                 </h3>
-                <p className="text-sm leading-[1.7] text-[#52525B]">
-                  Every founder and creator deserves a proven growth framework
-                  that frees them to focus on their craft while content works
-                  reliably in the background.
+                <p className="font-sans text-sm font-normal leading-[1.7] tracking-[-0.005em] text-[#52525B]">
+                  Every brand deserves a structured content system that works in
+                  the background while they focus on running the business.
                 </p>
               </div>
 
-              <div className="space-y-2.5 md:border-l md:border-black/10 md:pl-8">
-                <span className="block font-mono text-[11px] tracking-[0.2em] text-[#71717A] uppercase">
+              <div className="space-y-3 md:border-l md:border-black/10 md:pl-8">
+                <span className="block font-sans text-[11px] font-bold tracking-[0.12em] text-[#71717A] uppercase">
                   Core Principle
                 </span>
-                <h3 className="font-display text-xl font-semibold text-[#111113]">
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
                   Precision beats random volume.
                 </h3>
-                <p className="text-sm leading-[1.7] text-[#52525B]">
-                  By pairing competitive niche research with disciplined
-                  storytelling, every published video serves a clear business
-                  outcome rather than vanity metrics.
-                </p>
+                <ul className="font-sans space-y-2 text-sm font-normal leading-[1.65] tracking-[-0.005em] text-[#52525B]">
+                  <li className="flex items-start gap-2.5">
+                    <span className="font-mono text-[#4B7F65]">—</span>
+                    <span>We research what already works in your niche.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="font-mono text-[#4B7F65]">—</span>
+                    <span>
+                      We script every video around one clear business goal.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="font-mono text-[#4B7F65]">—</span>
+                    <span>We track enquiries, not vanity metrics.</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -150,7 +157,7 @@ export function AboutSection() {
         <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
           {[...BUILT_FOR, ...BUILT_FOR].map((item, i) => (
             <div key={`${item}-${i}`} className="flex items-center gap-8">
-              <span className="font-display text-sm font-semibold tracking-[0.12em] text-[#27272A] uppercase md:text-base">
+              <span className="font-sans text-xs font-bold tracking-[0.08em] text-[#27272A] uppercase md:text-sm">
                 {item}
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#52525B]" />

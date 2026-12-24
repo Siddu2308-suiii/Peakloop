@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  --font-satoshi: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-satoshi);
+  --font-body: var(--font-satoshi);
+  --font-mono: var(--font-satoshi);
   --bg-charcoal: #0e0e10;
   --bg-charcoal-soft: #141417;
   --bg-slate: #1c1c20;
@@ -19,15 +23,34 @@
   html {
     background-color: #0e0e10;
     color: #f7f7f4;
+    font-family: var(--font-satoshi);
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-satoshi);
   }
 
   body {
     background-color: #0e0e10;
     color: #f7f7f4;
+    font-weight: 400;
     overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-satoshi);
+    letter-spacing: -0.03em;
   }
 
   ::selection {
@@ -36,16 +59,12 @@
   }
 }
 
-.font-display {
-  font-family: var(--font-syne), sans-serif;
-}
-
-.font-sans {
-  font-family: var(--font-jakarta), sans-serif;
-}
-
+.font-display,
+.font-sans,
 .font-mono {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-satoshi);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Subtle editorial outline styles */
@@ -57,21 +76,6 @@
 .text-stroke-dark {
   -webkit-text-stroke: 1px rgba(17, 17, 19, 0.35);
   color: transparent;
-}
-
-/* Infinity trace dash animation */
-@keyframes infinityTrace {
-  0% {
-    stroke-dashoffset: 620;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-infinity-trace {
-  stroke-dasharray: 160 460;
-  animation: infinityTrace 5s linear infinite;
 }
 
 @keyframes marqueeScroll {
@@ -110,7 +114,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-infinity-trace,
   .animate-marquee {
     animation: none !important;
   }

@@ -9,91 +9,109 @@ export const PEAKLOOP_CONTACT = {
   logoPath: "/LOGO_main.jpeg",
 };
 
-export interface ShowcaseProject {
+export interface ShowcaseFormat {
   id: string;
-  index: string;
-  title: string;
-  tag: string;
-  audience: string;
-  summary: string;
-  architecture: string[];
-  hookFormula: string;
-  retentionCurve: number[];
+  category: string;
   deliverableFormat: string;
+  title: string;
+  summary: string;
+  niches: string[];
+  beatBreakdown: string[];
+  hookFormula: string;
 }
 
-export const PORTFOLIO_SHOWCASES: ShowcaseProject[] = [
+export const PORTFOLIO_SHOWCASES: ShowcaseFormat[] = [
   {
-    id: "micro-doc-engine",
-    index: "01",
-    title: "Micro-Documentary Authority Format",
-    tag: "FOUNDERS & PERSONAL BRANDS",
-    audience: "B2B Founders, Consultants & Coaches",
+    id: "founder-authority-reel",
+    category: "Founders & Personal Brands",
+    deliverableFormat: "9:16 Vertical · Authority Reel · 60s",
+    title: "Founder Authority Reel",
     summary:
-      "Transforms founder talking-head insights into cinema-grade vertical narratives engineered to pre-sell offers before a prospect books a call.",
-    architecture: [
-      "0–3s Pattern-Interrupt Visual + Bold Thesis",
-      "3–18s Market Tension & Story Escalation",
-      "18–45s Visual Proof + Motion Data Callouts",
-      "45–60s Native Conversion Bridge CTA",
+      "We turn your expertise into a story-led reel that builds trust before a prospect ever messages you.",
+    niches: [
+      "Coaches",
+      "Consultants",
+      "Startup founders",
+      "Doctors & clinicians",
+      "Finance & advisors",
     ],
-    hookFormula: "Packaging-first thesis paired with visual motion proof in the first 3 seconds.",
-    retentionCurve: [100, 84, 76, 72, 68, 63, 59, 55],
-    deliverableFormat: "9:16 Vertical Micro-Doc · 60s",
+    beatBreakdown: [
+      "0–3s Bold POV Hook + Credibility Frame",
+      "3–22s Real Client Tension & Mistake Breakdown",
+      "22–48s Proof-Backed Mechanism + Visual Callouts",
+      "48–60s Direct Inbound Enquiry CTA",
+    ],
+    hookFormula:
+      "Lead with a counter-intuitive founder insight backed by real client proof.",
   },
   {
-    id: "hook-lab-sprint",
-    index: "02",
-    title: "30-Concept Validation Sprint",
-    tag: "CREATORS & EDUCATORS",
-    audience: "Digital Educators & Niche Creators",
+    id: "product-led-reel",
+    category: "D2C Brands",
+    deliverableFormat: "9:16 Vertical · Product Reel · 30-45s",
+    title: "Product-Led Reel",
     summary:
-      "Reverse-engineers top outliers in your vertical to produce a pre-validated 30-script bank with modular hooks for algorithmic discovery.",
-    architecture: [
-      "Niche Outlier Mining & Signal Extraction",
-      "30+ Modular Script Blueprints per Batch",
-      "Multi-Variant Hook Testing (A/B/C Openings)",
-      "Re-hook Transitions Every 6–8 Seconds",
+      "A scripted hook, the product in action and a clear CTA, built so views turn into orders.",
+    niches: [
+      "Skincare & beauty",
+      "Fashion & apparel",
+      "Food & beverages",
+      "Jewellery",
+      "Home & lifestyle",
     ],
-    hookFormula: "Curiosity-gap packaging paired with a rapid 6-second re-hook cadence.",
-    retentionCurve: [100, 88, 79, 75, 70, 66, 62, 58],
-    deliverableFormat: "Short-Form Batch System · 30 Scripts",
+    beatBreakdown: [
+      "0–3s Scroll-Stopping Texture / Product Reveal",
+      "3–15s Core Problem & Tactile Demo in Action",
+      "15–32s Social Proof & Differentiation Beat",
+      "32–45s Offer-Driven Conversion CTA",
+    ],
+    hookFormula:
+      "Pair immediate sensory product proof with a specific problem-solution payoff.",
   },
   {
-    id: "batch-studio-blueprint",
-    index: "03",
-    title: "Zero-Friction Batch Studio Setup",
-    tag: "EXECUTIVE & CREATOR TEAMS",
-    audience: "Busy Entrepreneurs & Operators",
+    id: "local-walk-in-reel",
+    category: "Local Businesses",
+    deliverableFormat: "9:16 Vertical · Walk-in Reel · 30-45s",
+    title: "Local Walk-In Reel",
     summary:
-      "Eliminates camera fatigue and technical hurdles through calibrated lighting, framing, cue cards, and guided 2-hour batch recording sessions.",
-    architecture: [
-      "Camera, Lens, Framing & Key-Light Calibration",
-      "Line-by-Line Production Briefs & Cue Cards",
-      "2-Hour Monthly Batch Filming Cadence",
-      "Direct Post-Production Ingest & Sound QA",
+      "Show your space, your work and your team in a way that gets people to call or visit.",
+    niches: [
+      "Salons & spas",
+      "Restaurants & cafes",
+      "Gyms & studios",
+      "Clinics & dental",
+      "Real estate",
     ],
-    hookFormula: "Two hours of guided filming turned into a full month of distribution.",
-    retentionCurve: [100, 82, 74, 71, 69, 64, 60, 56],
-    deliverableFormat: "Studio Direction + 20–30 Monthly Cuts",
+    beatBreakdown: [
+      "0–3s Recognizable Local Hook + Atmosphere Shot",
+      "3–18s Behind-the-Scenes Craft & Team Showcase",
+      "18–32s Transformation / Client Experience Proof",
+      "32–45s Location, Booking & Walk-In CTA",
+    ],
+    hookFormula:
+      "Ground the opening second in local relevance, then showcase real space and craft.",
   },
   {
-    id: "compound-distribution-loop",
-    index: "04",
-    title: "Compounding Feedback & Funnel Loop",
-    tag: "REVENUE-FIRST GROWTH",
-    audience: "Scaling Brands & Agencies",
+    id: "educational-reel",
+    category: "Creators & Educators",
+    deliverableFormat: "9:16 Vertical · Educational Reel · 30-60s",
+    title: "Educational Reel",
     summary:
-      "Connects organic reach directly to inbound pipeline by feeding weekly retention telemetry back into scripting and offer positioning.",
-    architecture: [
-      "Retention Drop-Off Frame Audits",
-      "Buyer-Intent Topic Weighting",
-      "Weekly Format Kill / Double-Down Reviews",
-      "Direct-to-Calendly Inbound Funnel Alignment",
+      "Turn what you know into a scripted, retention-edited reel that teaches fast and keeps people watching.",
+    niches: [
+      "Course creators",
+      "Tutors & coaching institutes",
+      "Fitness educators",
+      "Finance educators",
+      "Niche experts",
     ],
-    hookFormula: "Every video proves a thesis, builds trust, or routes qualified intent.",
-    retentionCurve: [100, 86, 80, 77, 73, 69, 65, 61],
-    deliverableFormat: "Continuous Weekly Optimization Engine",
+    beatBreakdown: [
+      "0–3s Specific Promise + Pattern-Break Visual",
+      "3–24s Fast Step-by-Step Visual Breakdown",
+      "24–45s 20s Rehook + Common Pitfall Twist",
+      "45–60s Free Resource / Keyword CTA",
+    ],
+    hookFormula:
+      "Compress one high-value lesson into crisp 1–3 second visual beats.",
   },
 ];
 
@@ -126,7 +144,7 @@ export const PROTOCOL_REEL_STEPS: ReelProtocolStep[] = [
     title: "Hook",
     tag: "FIRST 3 SECONDS",
     description:
-      "We start with the strongest opening visual. We write short lines: context, interrupt, twist. Spoken, text, and visual hook all say the same thing.",
+      "We start with the strongest opening visual. We write short lines: context, interrupt, twist. Spoken, text and visual hook all say the same thing.",
   },
   {
     id: "storytelling",
@@ -136,7 +154,7 @@ export const PROTOCOL_REEL_STEPS: ReelProtocolStep[] = [
     title: "Storytelling",
     tag: "RETENTION ARC",
     description:
-      "We write the first and last line before the middle. We link every beat with \"but\" and \"therefore\". We rehook every 20–25 seconds.",
+      "We write the first and last line before the middle. We link every beat with \"but\" and \"therefore\". We rehook every 20-25 seconds.",
   },
   {
     id: "visual-layout",
@@ -146,7 +164,7 @@ export const PROTOCOL_REEL_STEPS: ReelProtocolStep[] = [
     title: "Visual Layout",
     tag: "9:16 COMPOSITION",
     description:
-      "We use one repeatable layout for your brand. Every line gets matching B-roll or a screen capture. The visual changes every 1–3 seconds.",
+      "We use one repeatable layout for your brand. Every line gets matching B-roll or a screen capture. The visual changes every 1-3 seconds.",
   },
   {
     id: "motion-sound",
@@ -156,7 +174,7 @@ export const PROTOCOL_REEL_STEPS: ReelProtocolStep[] = [
     title: "Motion and Sound",
     tag: "PACING & SFX",
     description:
-      "We add zooms, tracking, and keyframes on key moments. Captions stay clean, in one font and colour. SFX and whooshes go on every movement and text.",
+      "We add zooms, tracking and keyframes on key moments. Captions stay clean, in one font and colour. SFX and whooshes go on every movement and text.",
   },
   {
     id: "cta-publish",
@@ -166,102 +184,49 @@ export const PROTOCOL_REEL_STEPS: ReelProtocolStep[] = [
     title: "CTA and Publish",
     tag: "CONVERSION LOOP",
     description:
-      "We offer a free resource tied to the video's problem. We write an SEO caption with a keyword CTA. We post, then track saves, shares, and leads.",
+      "We offer a free resource tied to the video's problem. We write an SEO caption with a keyword CTA. We post, then track saves, shares and leads.",
   },
 ];
 
-export const WHY_PEAKLOOP_COMPARISONS = [
-  {
-    aspect: "Team Alignment",
-    traditional: "Managing separate freelancers—writer, editor, designer, and analyst—with conflicting priorities.",
-    peakloop: "One unified PeakLoop pod aligned around a single goal: qualified pipeline and brand authority.",
-  },
-  {
-    aspect: "Content Direction",
-    traditional: "Chasing random trends and posting calendar fillers just to hit an upload quota.",
-    peakloop: "Buyer-focused pillars and 30+ validated concepts built from proven niche outliers.",
-  },
-  {
-    aspect: "Post-Production",
-    traditional: "Generic templates and jump-cuts that blend into every other video on the feed.",
-    peakloop: "Micro-documentary pacing, custom motion graphics, color grading, and layered sound design.",
-  },
-  {
-    aspect: "Feedback Loop",
-    traditional: "Publish and hope—with no structured review of viewer drop-off.",
-    peakloop: "Weekly retention telemetry reviews that sharpen the very next batch of scripts.",
-  },
-];
+export interface ComparisonRow {
+  aspect: string;
+  traditional: string;
+  peakloop: string;
+}
 
-export const SYSTEM_WORKFLOW_STEPS = [
+export const WHY_PEAKLOOP_COMPARISONS: ComparisonRow[] = [
   {
-    step: "Step 01",
-    stage: "Strategy",
-    title: "Strategy & Market Positioning",
-    description:
-      "We define your ideal audience, pinpoint their core pain points, and focus on one niche and one primary platform. By analyzing top competitors and reverse-engineering winning formats, we lock clear content pillars built for algorithmic reach.",
+    aspect: "One Team",
+    traditional:
+      "A separate writer, editor and designer, each with their own priorities. You end up managing them.",
+    peakloop:
+      "One team from strategy to publishing, working toward one goal: enquiries.",
   },
   {
-    step: "Step 02",
-    stage: "Strategy",
-    title: "Idea Generation",
-    description:
-      "We track top creators in your vertical, break down the mechanics behind their highest-retention videos, and build a custom bank of 30+ ready-to-film concepts so you never start from a blank page.",
+    aspect: "Research First",
+    traditional: "Random trends and posts made to hit a quota.",
+    peakloop:
+      "Ideas come from your niche and competitors: what’s already winning, remixed for your brand.",
   },
   {
-    step: "Step 03",
-    stage: "Creation",
-    title: "Scripting & Packaging",
-    description:
-      "Title and packaging are locked before a line is written. We craft scroll-stopping hooks, curiosity-driven story arcs with natural rehooks, and conversion-ready calls to action woven seamlessly into the payoff.",
+    aspect: "Scripted Before Shot",
+    traditional:
+      "The camera comes out first and the story gets figured out in the edit.",
+    peakloop:
+      "Every reel has a hook, body, CTA, shot list and on-screen text before we film.",
   },
   {
-    step: "Step 04",
-    stage: "Creation",
-    title: "Production Guidance",
-    description:
-      "We calibrate your framing, lighting, audio, and delivery pacing, then guide you through focused 2-hour batch-recording sessions—eliminating technical stress while capturing weeks of content in one sitting.",
+    aspect: "Retention-First Editing",
+    traditional:
+      "Generic templates and jump cuts that look like every other video.",
+    peakloop:
+      "Cuts, motion, sound and subtitles built to hold attention from the first 3 seconds.",
   },
   {
-    step: "Step 05",
-    stage: "Distribution & Optimization",
-    title: "Video Editing, Distribution & Optimization",
-    description:
-      "Cuts are built around retention first, then elevated with strategic motion, visual proof, and sound design. Once published on a consistent weekly cadence, we audit retention graphs and double down on what performs.",
-  },
-];
-
-export const PROTOCOL_PILLARS = [
-  {
-    num: "01",
-    stage: "STRATEGY",
-    id: "protocol-architecture",
-    title: "Strategic Architecture",
-    lead: "We map your market geometry and funnels to build a precision-guided strategy—every asset is engineered to route high-intent attention into your pipeline.",
-    body: "Content without architecture is guesswork. We audit competitors, define exact viewer avatars, and lock clear content pillars so we know who we are targeting and how they convert before hitting record.",
-  },
-  {
-    num: "02",
-    stage: "CREATION",
-    id: "protocol-editing",
-    title: "Cinematic Creation & Editing",
-    lead: "Attention is earned in three seconds and held through craft. We pair sharp scripting and guided batch filming with color grading, sound design, and custom motion graphics.",
-    body: "In a feed saturated with generic templates, execution quality is the ultimate pattern interrupt. We transform standard talking-head footage into authoritative micro-documentaries built to command focus.",
-  },
-  {
-    num: "03",
-    stage: "DISTRIBUTION",
-    id: "protocol-audience",
-    title: "Audience Acquisition & Distribution",
-    lead: "Algorithmic reach is systematic. Consistent weekly publishing and rapid hook A/B testing lock your brand into the feeds of your highest-value audience.",
-    body: "By dissecting short-form retention curves, we engineer the opening three seconds toward a >70% hold rate and sustain curiosity through the final call to action.",
-  },
-  {
-    num: "04",
-    stage: "OPTIMIZATION",
-    id: "protocol-branding",
-    title: "Brand Positioning & Optimization",
-    lead: "Views mean little without trust. Weekly retention reviews refine every angle so your brand becomes the unmistakable standard in its category.",
-    body: "Every cycle feeds real performance signals back into scripting and offer alignment—compounding authority so prospects arrive pre-sold before they ever book a call.",
+    aspect: "Measured on Enquiries",
+    traditional:
+      "Post and hope, with no review of where viewers dropped off.",
+    peakloop:
+      "A monthly report on reach, watch time, saves and enquiries, then a plan for next month.",
   },
 ];

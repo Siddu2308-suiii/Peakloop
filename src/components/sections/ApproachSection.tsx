@@ -1,12 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  ArrowUpRight,
   Bookmark,
   Film,
   Flame,
@@ -18,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import { PROTOCOL_REEL_STEPS, ReelProtocolStep } from "@/data/peakloop";
+import { SectionLabel } from "@/components/SectionLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -181,7 +180,7 @@ function PhoneScreenPreview({ step }: { step: ReelProtocolStep }) {
             <span className="font-mono text-[9px] tracking-[0.16em] text-[#8CC5A8] uppercase">
               First + Last Line Locked
             </span>
-            <span className="font-mono text-[9px] text-zinc-500">REHOOK 22s</span>
+            <span className="font-mono text-[9px] text-zinc-500">REHOOK 20–25s</span>
           </div>
 
           <div className="relative space-y-2 border-l border-white/15 pl-3">
@@ -227,7 +226,7 @@ function PhoneScreenPreview({ step }: { step: ReelProtocolStep }) {
               </span>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-medium text-white">
-                  Clean Talking-Head Framing
+                  Repeatable Brand Framing
                 </span>
                 <span className="h-2 w-2 rounded-full bg-[#4B7F65]" />
               </div>
@@ -277,7 +276,7 @@ function PhoneScreenPreview({ step }: { step: ReelProtocolStep }) {
               </div>
             </div>
             <span className="block text-center font-mono text-[8px] tracking-[0.16em] text-zinc-400 uppercase">
-              Uniform Font · Uniform Colour
+              One Font · One Colour
             </span>
           </div>
 
@@ -314,7 +313,7 @@ function PhoneScreenPreview({ step }: { step: ReelProtocolStep }) {
               <Sparkles className="h-2.5 w-2.5" /> Free Resource Offer
             </span>
             <p className="mt-1 font-display text-sm font-semibold text-white">
-              &ldquo;Comment &lsquo;LOOP&rsquo; for the exact Notion checklist.&rdquo;
+              &ldquo;Comment &lsquo;LOOP&rsquo; for the free checklist.&rdquo;
             </p>
           </div>
 
@@ -323,8 +322,8 @@ function PhoneScreenPreview({ step }: { step: ReelProtocolStep }) {
               SEO Caption + Keyword CTA
             </span>
             <p className="text-[11px] leading-relaxed text-zinc-300">
-              How to structure 60s retention videos that turn viewers into
-              qualified inbound leads. Comment{" "}
+              How to structure 60s retention videos that turn views into
+              enquiries. Comment{" "}
               <span className="font-semibold text-white">LOOP</span> below.
             </p>
           </div>
@@ -391,7 +390,6 @@ export function ApproachSection() {
     if (pause) setIsUserPaused(true);
   };
 
-  // Subtle responsive 3D perspective tilt matching the active left/right step
   const rotateY = activeStep.side === "left" ? -10 : 10;
   const rotateX = activeStep.row === 0 ? 5.5 : activeStep.row === 2 ? -5.5 : 0;
 
@@ -403,28 +401,30 @@ export function ApproachSection() {
       className="scroll-mt-20 relative overflow-hidden border-t border-white/10 bg-[#101012] py-16 text-zinc-100 md:py-24"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        {/* Editorial Header */}
+        {/* Clean Header without numbered section prefix */}
         <div className="mb-12 grid gap-6 border-b border-white/10 pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="mb-2.5 block font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-              03 // The Protocol &amp; Approach
-            </span>
-            <h2 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-zinc-100 md:text-4xl lg:text-[2.6rem]">
+            <SectionLabel
+              label="THE PROTOCOL & APPROACH"
+              tone="dark"
+              className="mb-3"
+            />
+            <h2 className="font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-zinc-100 md:text-4xl lg:text-[2.85rem]">
               The 6-Stage Reel{" "}
               <span className="text-zinc-400">Architecture.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:pl-8">
-            <p className="text-sm leading-[1.7] text-zinc-400 md:text-[15px]">
-              Hover, click, or scroll through each node to inspect how every
-              PeakLoop short-form asset is engineered—from validated niche idea
-              to lead-capturing publish.
+            <p className="font-sans text-sm font-normal leading-[1.65] tracking-[-0.01em] text-zinc-400 md:text-[15px]">
+              Hover, click, or scroll through each step to inspect how every
+              PeakLoop reel is built—from niche idea validation to conversion
+              tracking.
             </p>
           </div>
         </div>
 
-        {/* Interactive 3D Mobile Reel Showcase */}
+        {/* Interactive 3D 9:16 Mobile Hub */}
         <div className="reel-hub-stage relative">
           {/* Smooth Curved Floating Connection Tracks (Desktop) */}
           <svg
@@ -451,17 +451,17 @@ export function ApproachSection() {
                     <stop
                       offset="0%"
                       stopColor={isActive ? "#8CC5A8" : "#FFFFFF"}
-                      stopOpacity={isActive ? 0.85 : 0.18}
+                      stopOpacity={isActive ? 0.85 : 0.16}
                     />
                     <stop
                       offset="55%"
                       stopColor={isActive ? "#4B7F65" : "#A1A1AA"}
-                      stopOpacity={isActive ? 0.65 : 0.12}
+                      stopOpacity={isActive ? 0.65 : 0.1}
                     />
                     <stop
                       offset="100%"
                       stopColor={isActive ? "#4B7F65" : "#A1A1AA"}
-                      stopOpacity={isActive ? 0.15 : 0.03}
+                      stopOpacity={isActive ? 0.12 : 0.02}
                     />
                   </linearGradient>
                 );
@@ -473,7 +473,6 @@ export function ApproachSection() {
               const isActive = idx === activeIndex;
               return (
                 <g key={step.id}>
-                  {/* Soft ambient glow trace when active */}
                   {isActive && (
                     <path
                       d={geom.d}
@@ -490,21 +489,14 @@ export function ApproachSection() {
                     strokeDasharray={isActive ? "none" : "4 5"}
                     strokeLinecap="round"
                   />
-                  {/* Subtle node anchor pinpoint */}
-                  <circle
-                    cx={geom.x1}
-                    cy={geom.y1}
-                    r={isActive ? 3.5 : 2}
-                    fill={isActive ? "#8CC5A8" : "rgba(255,255,255,0.28)"}
-                  />
                 </g>
               );
             })}
           </svg>
 
-          {/* 3-Column Hub on Desktop; Clean Phone + Stacked Nodes on Mobile */}
+          {/* 3-Column Hub on Desktop; Clean Phone + Stacked Steps on Mobile */}
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-            {/* Left Side: Nodes 1–3 */}
+            {/* Left Side: Steps 1–3 */}
             <div className="order-2 grid gap-4 sm:grid-cols-3 lg:order-1 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
               {LEFT_NODES.map((step) => {
                 const idx = PROTOCOL_REEL_STEPS.findIndex(
@@ -527,7 +519,7 @@ export function ApproachSection() {
                   >
                     <div className="mb-2 flex items-center justify-between">
                       <span
-                        className={`font-mono text-[11px] tracking-[0.18em] uppercase ${
+                        className={`font-sans text-[11px] font-bold tracking-[0.12em] uppercase ${
                           isActive ? "text-[#8CC5A8]" : "text-zinc-500"
                         }`}
                       >
@@ -539,10 +531,10 @@ export function ApproachSection() {
                         }`}
                       />
                     </div>
-                    <h3 className="font-display text-lg font-bold text-white md:text-xl">
+                    <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-white md:text-xl">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-[1.65] text-zinc-400 group-hover:text-zinc-300 md:text-[13px]">
+                    <p className="font-sans mt-1.5 text-xs font-normal leading-[1.65] tracking-[-0.005em] text-zinc-400 group-hover:text-zinc-300 md:text-[13px]">
                       {step.description}
                     </p>
                   </button>
@@ -550,7 +542,7 @@ export function ApproachSection() {
               })}
             </div>
 
-            {/* Center: Refined 3D Metallic/Glass Mobile Device */}
+            {/* Center: Refined 3D Metallic/Glass 9:16 Mobile Device */}
             <div
               className="order-1 flex flex-col items-center justify-center lg:order-2 lg:col-span-4"
               style={{ perspective: "1600px" }}
@@ -570,13 +562,12 @@ export function ApproachSection() {
                 style={{ transformStyle: "preserve-3d" }}
                 className="relative w-[258px] sm:w-[278px]"
               >
-                {/* Soft Ambient Studio Lighting Behind Device */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-8 rounded-[54px] bg-[radial-gradient(circle,rgba(140,197,168,0.16)_0%,rgba(255,255,255,0.05)_38%,rgba(0,0,0,0)_72%)] blur-2xl"
                 />
 
-                {/* 3D Extruded Side-Edge Depth Plate */}
+                {/* Extruded 3D Side-Edge Depth Plate */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-[44px] bg-gradient-to-b from-zinc-600/45 via-zinc-800/70 to-zinc-950/90"
@@ -589,7 +580,6 @@ export function ApproachSection() {
 
                 {/* Machined Metallic Outer Bezel */}
                 <div className="relative rounded-[44px] bg-gradient-to-br from-zinc-300/40 via-zinc-600/30 to-zinc-800/80 p-[1.5px] shadow-[0_36px_90px_rgba(0,0,0,0.88)]">
-                  {/* Side Hardware Rails */}
                   <span
                     aria-hidden="true"
                     className="absolute -left-[2.5px] top-20 h-7 w-[2.5px] rounded-l-sm bg-gradient-to-b from-zinc-300/60 to-zinc-600/40"
@@ -607,17 +597,13 @@ export function ApproachSection() {
                     className="absolute -right-[2.5px] top-28 h-14 w-[2.5px] rounded-r-sm bg-gradient-to-b from-zinc-300/60 to-zinc-600/40"
                   />
 
-                  {/* Inner Glass Frame */}
                   <div className="relative rounded-[42px] bg-[#08080A] p-2.5 ring-1 ring-inset ring-white/10">
-                    {/* Inner 9:16 OLED Display */}
                     <div className="relative flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-[33px] border border-white/10 bg-gradient-to-b from-[#131417] to-[#0C0D0F] p-4 shadow-[inset_0_0_24px_rgba(0,0,0,0.65)]">
-                      {/* Diagonal Glass Specular Glare Overlay */}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(125deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_26%,rgba(255,255,255,0)_48%)]"
                       />
 
-                      {/* Dynamic Island + Top Status */}
                       <div className="relative z-10 flex flex-col items-center gap-2.5">
                         <div className="flex h-4 w-22 items-center justify-end rounded-full border border-white/10 bg-black px-2">
                           <span className="h-1.5 w-1.5 rounded-full bg-zinc-700 ring-1 ring-emerald-500/30" />
@@ -632,7 +618,6 @@ export function ApproachSection() {
                         </div>
                       </div>
 
-                      {/* Dynamic Step Screen Content */}
                       <div className="relative z-10 my-3 flex-1 overflow-hidden">
                         <AnimatePresence mode="wait">
                           <motion.div
@@ -648,7 +633,6 @@ export function ApproachSection() {
                         </AnimatePresence>
                       </div>
 
-                      {/* Interactive Step Progress Bar Inside Phone */}
                       <div className="relative z-10 flex items-center justify-between gap-1.5 border-t border-white/10 pt-2.5">
                         {PROTOCOL_REEL_STEPS.map((s, i) => (
                           <button
@@ -668,21 +652,19 @@ export function ApproachSection() {
                   </div>
                 </div>
 
-                {/* Soft Floating Ground Reflection Shadow */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none mx-auto mt-4 h-3 w-40 rounded-full bg-black/80 blur-md"
                 />
               </motion.div>
 
-              {/* Mobile Quick Step Pills */}
               <div className="mt-4 flex flex-wrap justify-center gap-2 lg:hidden">
                 {PROTOCOL_REEL_STEPS.map((s, i) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => handleSelect(i)}
-                    className={`rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                    className={`rounded-full border px-3 py-1 font-sans text-[11px] font-semibold tracking-[0.04em] uppercase transition-colors ${
                       i === activeIndex
                         ? "border-[#4B7F65] bg-[#4B7F65]/20 text-white"
                         : "border-white/15 text-zinc-400"
@@ -694,7 +676,7 @@ export function ApproachSection() {
               </div>
             </div>
 
-            {/* Right Side: Nodes 4–6 */}
+            {/* Right Side: Steps 4–6 */}
             <div className="order-3 grid gap-4 sm:grid-cols-3 lg:order-3 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
               {RIGHT_NODES.map((step) => {
                 const idx = PROTOCOL_REEL_STEPS.findIndex(
@@ -717,7 +699,7 @@ export function ApproachSection() {
                   >
                     <div className="mb-2 flex items-center justify-between">
                       <span
-                        className={`font-mono text-[11px] tracking-[0.18em] uppercase ${
+                        className={`font-sans text-[11px] font-bold tracking-[0.12em] uppercase ${
                           isActive ? "text-[#8CC5A8]" : "text-zinc-500"
                         }`}
                       >
@@ -729,39 +711,16 @@ export function ApproachSection() {
                         }`}
                       />
                     </div>
-                    <h3 className="font-display text-lg font-bold text-white md:text-xl">
+                    <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-white md:text-xl">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-[1.65] text-zinc-400 group-hover:text-zinc-300 md:text-[13px]">
+                    <p className="font-sans mt-1.5 text-xs font-normal leading-[1.65] tracking-[-0.005em] text-zinc-400 group-hover:text-zinc-300 md:text-[13px]">
                       {step.description}
                     </p>
                   </button>
                 );
               })}
             </div>
-          </div>
-        </div>
-
-        {/* Operational Deep-Dive Links */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-          <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
-            Explore the full PeakLoop operational documentation
-          </span>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/protocol"
-              className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-zinc-950 uppercase transition-colors hover:bg-white"
-            >
-              Protocol Breakdown
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/system"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 font-mono text-[11px] tracking-[0.14em] text-zinc-200 uppercase transition-colors hover:border-white/40 hover:text-white"
-            >
-              5-Step Growth System
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
         </div>
       </div>

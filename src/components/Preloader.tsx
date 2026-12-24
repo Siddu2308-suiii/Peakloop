@@ -167,13 +167,17 @@ export function Preloader() {
     if (reduced || hasPlayedIntro || window.location.hash) {
       hasPlayedIntro = true;
       setStage("done");
+      window.dispatchEvent(new CustomEvent("peakloop:intro-done"));
       return;
     }
 
     hasPlayedIntro = true;
 
     const expandTimer = window.setTimeout(() => setStage("expand"), 850);
-    const exitTimer = window.setTimeout(() => setStage("exit"), 2200);
+    const exitTimer = window.setTimeout(() => {
+      setStage("exit");
+      window.dispatchEvent(new CustomEvent("peakloop:intro-done"));
+    }, 2200);
     const doneTimer = window.setTimeout(() => setStage("done"), 2680);
 
     return () => {

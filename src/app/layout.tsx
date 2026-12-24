@@ -1,28 +1,7 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import "./satoshi.css";
 import "./globals.css";
 import { PEAKLOOP_CONTACT } from "@/data/peakloop";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(PEAKLOOP_CONTACT.domain),
@@ -31,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | PeakLoop Agency",
   },
   description:
-    "We turn attention into compounding growth using data-driven content systems, cinematic video production, and end-to-end organic growth architectures.",
+    "We script, shoot and edit short-form content for local businesses, D2C brands and founders, built around retention so views turn into enquiries.",
   robots: {
     index: true,
     follow: true,
@@ -44,7 +23,7 @@ export const metadata: Metadata = {
     url: PEAKLOOP_CONTACT.domain,
     title: "PeakLoop Agency | Growth Through Content",
     description:
-      "Performance-driven content strategy, scripting, production direction, cinematic editing, and organic scaling systems.",
+      "Short-form content agency for local businesses, D2C brands and founders, built for retention and sustainable organic growth.",
     siteName: "PeakLoop Agency",
     images: [
       {
@@ -59,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PeakLoop Agency | Growth Through Content",
     description:
-      "We turn attention into compounding growth using data-driven content systems.",
+      "We turn attention into compounding brand growth using retention-first short-form content.",
     images: ["/LOGO_main.jpeg"],
   },
 };
@@ -80,10 +59,7 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrainsMono.variable} bg-[#0E0E10] text-zinc-100`}
-    >
+    <html lang="en" className="bg-[#0E0E10] text-zinc-100">
       <body className="font-sans bg-[#0E0E10] text-zinc-100 antialiased selection:bg-zinc-200 selection:text-zinc-900">
         <script
           type="application/ld+json"
@@ -94,4 +70,3 @@ export default function RootLayout({
     </html>
   );
 }
-

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { PEAKLOOP_CONTACT } from "@/data/peakloop";
-import { InfinityMark } from "@/components/InfinityMark";
+import { SectionLabel } from "@/components/SectionLabel";
 
 export function ContactSection() {
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(
@@ -44,22 +44,19 @@ export function ContactSection() {
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-5">
-          <span className="font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-            05 // Initiate Your Growth Loop
-          </span>
-          <InfinityMark className="h-6 w-14" tone="light" />
+          <SectionLabel label="INITIATE YOUR GROWTH LOOP" tone="dark" />
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-7 lg:col-span-7">
-            <h2 className="font-display text-[clamp(2rem,3.8vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-white">
+            <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.85rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
               Ready to build a repeatable{" "}
-              <span className="italic font-semibold text-zinc-400">
+              <span className="italic font-bold text-zinc-400">
                 growth loop?
               </span>
             </h2>
 
-            <p className="max-w-xl text-sm leading-[1.7] text-zinc-400 md:text-base">
+            <p className="font-sans max-w-xl text-sm font-normal leading-[1.65] tracking-[-0.01em] text-zinc-400 md:text-base">
               Every enduring brand begins with a single piece of content—turned
               into a disciplined, compounding system. Book a 30-minute strategy
               call or reach Bhargav directly below.
@@ -71,9 +68,9 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="BOOK"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-zinc-100 px-7 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-zinc-950 uppercase transition-all duration-200 hover:scale-[1.02] hover:bg-white"
+                className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-zinc-100 px-7 py-3.5 font-sans text-xs font-bold tracking-[-0.01em] text-zinc-950 transition-all duration-200 hover:scale-[1.02] hover:bg-white md:text-[13px]"
               >
-                Book 30-Min Call via Calendly
+                Book a call
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
@@ -208,7 +205,7 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-sans text-xs font-bold tracking-[-0.01em] text-white transition-colors hover:bg-zinc-100 hover:text-zinc-950 md:text-[13px]"
               >
                 {submitted ? "Mail Client Opened ✓" : "Compose Email Brief"}
                 <ArrowUpRight className="h-3.5 w-3.5" />

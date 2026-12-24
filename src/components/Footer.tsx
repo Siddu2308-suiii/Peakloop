@@ -3,68 +3,68 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PEAKLOOP_CONTACT } from "@/data/peakloop";
-import { InfinityMark } from "@/components/InfinityMark";
+import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 
 export function Footer() {
+  const { scrollTo } = useSmoothScroll();
+
   return (
     <footer className="border-t border-white/10 bg-[#0A0A0C] py-14 text-zinc-300 md:py-16">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="grid gap-10 pb-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
             <Link
-              href="/"
-              className="inline-flex items-center overflow-hidden rounded-lg border border-white/10 bg-black px-2.5 py-1.5"
+              href="/#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("#hero");
+              }}
+              className="inline-flex items-center overflow-hidden rounded-lg border border-white/10 bg-black px-3 py-1.5"
             >
               <img
                 src={PEAKLOOP_CONTACT.logoPath}
                 alt="PeakLoop Official Logo"
-                className="h-8 w-auto object-contain md:h-9"
+                className="h-9 w-auto object-contain md:h-10"
               />
             </Link>
-            <p className="max-w-sm text-sm leading-[1.65] text-zinc-400">
-              Performance-driven content and organic growth agency. Turning
-              attention into predictable pipeline through strategy, production
-              direction, and retention-first editing.
+            <p className="font-sans max-w-sm text-sm font-normal leading-[1.65] text-zinc-400">
+              PeakLoop is a short-form content agency for local businesses, D2C
+              brands and founders, built for retention and sustainable organic
+              growth.
             </p>
-            <InfinityMark className="h-5 w-12" tone="light" />
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <span className="block font-mono text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
-              NAVIGATION
+            <span className="block font-sans text-[11px] font-bold tracking-[0.12em] text-zinc-500 uppercase">
+              Navigation
             </span>
             <ul className="space-y-2 text-sm text-zinc-400">
-              <li>
-                <Link href="/#about" className="hover:text-white">
-                  About PeakLoop
-                </Link>
-              </li>
-              <li>
-                <Link href="/#portfolio" className="hover:text-white">
-                  Production Showcase
-                </Link>
-              </li>
-              <li>
-                <Link href="/#approach" className="hover:text-white">
-                  Protocol &amp; Approach
-                </Link>
-              </li>
-              <li>
-                <Link href="/system" className="hover:text-white">
-                  5-Step Growth System
-                </Link>
-              </li>
-              <li>
-                <Link href="/protocol" className="hover:text-white">
-                  Protocol Breakdown
-                </Link>
-              </li>
+              {[
+                { label: "About PeakLoop", anchor: "#about" },
+                { label: "Production Showcase", anchor: "#portfolio" },
+                { label: "The Protocol & Approach", anchor: "#approach" },
+                { label: "Why PeakLoop", anchor: "#why-peakloop" },
+                { label: "Contact", anchor: "#contact" },
+              ].map((link) => (
+                <li key={link.anchor}>
+                  <Link
+                    href={`/${link.anchor}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo(link.anchor);
+                    }}
+                    className="hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="space-y-3 md:col-span-4">
-            <span className="block font-mono text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
-              CONTACT
+            <span className="block font-sans text-[11px] font-bold tracking-[0.12em] text-zinc-500 uppercase">
+              Contact
             </span>
             <div className="space-y-2 text-sm text-zinc-300">
               <a
@@ -85,7 +85,7 @@ export function Footer() {
                 href={PEAKLOOP_CONTACT.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 font-mono text-[11px] tracking-[0.14em] text-zinc-100 uppercase transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 font-sans text-xs font-bold tracking-[-0.01em] text-zinc-100 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
               >
                 Book a Call
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -94,9 +94,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-7 font-mono text-[11px] text-zinc-500 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-7 font-sans text-xs font-medium tracking-[-0.01em] text-zinc-500 sm:flex-row sm:items-center">
           <p>&copy; 2026 PeakLoop Agency. All rights reserved.</p>
-          <p className="tracking-[0.14em]">
+          <p>
             GROWTH THROUGH CONTENT // peakloopagency.com
           </p>
         </div>
