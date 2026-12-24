@@ -497,7 +497,7 @@ export function ApproachSection() {
           {/* 3-Column Hub on Desktop; Clean Phone + Stacked Steps on Mobile */}
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
             {/* Left Side: Steps 1–3 */}
-            <div className="order-2 grid gap-4 sm:grid-cols-3 lg:order-1 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
+            <div className="order-2 grid grid-cols-1 gap-4 md:grid-cols-3 lg:order-1 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
               {LEFT_NODES.map((step) => {
                 const idx = PROTOCOL_REEL_STEPS.findIndex(
                   (s) => s.id === step.id
@@ -677,7 +677,7 @@ export function ApproachSection() {
             </div>
 
             {/* Right Side: Steps 4–6 */}
-            <div className="order-3 grid gap-4 sm:grid-cols-3 lg:order-3 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
+            <div className="order-3 grid grid-cols-1 gap-4 md:grid-cols-3 lg:order-3 lg:col-span-4 lg:grid-cols-1 lg:gap-6">
               {RIGHT_NODES.map((step) => {
                 const idx = PROTOCOL_REEL_STEPS.findIndex(
                   (s) => s.id === step.id

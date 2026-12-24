@@ -49,9 +49,9 @@ export function ContactSection() {
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-7 lg:col-span-7">
-            <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.85rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
+            <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.85rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white">
               Ready to build a repeatable{" "}
-              <span className="italic font-bold text-zinc-400">
+              <span className="italic font-medium text-zinc-400">
                 growth loop?
               </span>
             </h2>

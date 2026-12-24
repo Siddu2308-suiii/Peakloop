@@ -94,21 +94,21 @@ export function HeroSection() {
           {/* Zero-layout-shift typing headline: invisible full-text anchor + typed overlay */}
           <h1
             aria-label={HEADLINE_FULL}
-            className="relative font-display text-[clamp(2.45rem,5.2vw,4.9rem)] font-bold leading-[1.03] tracking-[-0.035em] text-zinc-100"
+            className="relative font-display text-[clamp(2.45rem,5.2vw,4.9rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-zinc-100"
           >
             <span
               aria-hidden="true"
               className="invisible block select-none pointer-events-none"
             >
               We turn attention into{" "}
-              <span className="italic font-bold">compounding</span> brand
+              <span className="italic font-medium">compounding</span> brand
               growth.
             </span>
 
             <span aria-hidden="true" className="absolute inset-0 block">
               <span>{beforeEmphasis}</span>
               {emphasisText && (
-                <span className="italic font-bold text-white">
+                <span className="italic font-medium text-white">
                   {emphasisText}
                 </span>
               )}

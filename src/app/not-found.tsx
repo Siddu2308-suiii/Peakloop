@@ -13,7 +13,7 @@ export default function NotFound() {
           <span className="block font-mono text-[11px] tracking-[0.24em] text-zinc-400 uppercase">
             ROUTE NOT FOUND
           </span>
-          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white md:text-5xl">
             This page doesn&apos;t exist.
           </h1>
           <p className="max-w-lg text-sm leading-[1.7] text-zinc-400 md:text-base">

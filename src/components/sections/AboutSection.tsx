@@ -60,7 +60,7 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="scroll-mt-20 relative overflow-hidden border-t border-black/10 bg-[#F4F4F0] py-16 text-[#111113] md:py-22"
+      className="scroll-mt-20 relative overflow-x-clip border-t border-black/10 bg-[#F4F4F0] py-16 text-[#111113] md:py-22"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
